@@ -1,0 +1,10 @@
+let x = "1"
+let x = Number x
+log x
+let y = isNan x
+log y
+let x = String x
+log x
+let y = isNan x
+log y
+goto 2

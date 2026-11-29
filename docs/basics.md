@@ -77,12 +77,6 @@ exit 0
 
 ## Other
 
-Convert to number:
-
-```text
-toNumber x
-```
-
 Time:
 
 ```text
@@ -101,6 +95,23 @@ Increments (global variables only):
 ```text
 x++     # +1
 x--     # -1
+```
+
+Convert to number:
+
+```text
+let x = Number x
+```
+Convert to string:
+
+```text
+let x = String x
+```
+
+isNan method:
+
+```text
+let x = isNan x    # return true/false
 ```
 
 ## Functions
@@ -149,7 +160,7 @@ import "std/math.js"
 
 See the module reference:
 
-- [Math](./modules/math.html)
-- [Str-utils](./modules/str-utils.html)
-- [JSON](./modules/json.html)
-- [BFS (filesystem)](./modules/bfs.html)
+- [Math](./modules/math.md)
+- [Str-utils](./modules/str-utils.md)
+- [JSON](./modules/json.md)
+- [BFS (filesystem)](./modules/bfs.md)

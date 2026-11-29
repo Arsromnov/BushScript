@@ -121,6 +121,15 @@ export function run() {
                 } else if (locVarAction === "time.currentUNIX") {
                     const result = Date.now();
                     setVar(locVarName, result, isLocal)
+                } else if (locVarAction === "isNan") {
+                    const result = isNaN(getStrType(tokens[4]))
+                    setVar(locVarName, result, isLocal)
+                } else if (locVarAction === "String") {
+                    const result = String(getStrType(tokens[4]))
+                    setVar(locVarName, result, isLocal)
+                } else if (locVarAction === "Number") {
+                    const result = Number(getStrType(tokens[4]))
+                    setVar(locVarName, result, isLocal)
                 } else if (methods[locVarAction]) {
                     //methods support
                     const methodArgs = tokens.slice(4).map(getStrType);
@@ -216,12 +225,6 @@ export function run() {
                     jumped = true;
                 }
                 break;
-            case 'toNumber': {
-                const varNum = getStrType(tokens[1])
-                const varN = tokens[1]
-                setVar(varN, Number(varNum), false)
-                break;
-            }
             case 'fn':
                 index = blocks[index].endIndex + 1;
                 jumped = true;
