@@ -101,17 +101,21 @@ Convert to number:
 
 ```text
 let x = Number x
+--works only in 1.00 builds!
+--in 0.95 use toNumber x (function)
 ```
 Convert to string:
 
 ```text
 let x = String x
+--works only in 1.00 builds!
 ```
 
 isNan method:
 
 ```text
 let x = isNan x    # return true/false
+--works only in 1.00 builds!
 ```
 
 ## Functions

@@ -8,3 +8,5 @@ log x
 let y = isNan x
 log y
 goto 2
+
+--works only in 1.00 builds!
