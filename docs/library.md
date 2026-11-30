@@ -25,7 +25,7 @@ You can write BushScript libraries in either `.bsh` (BushScript) or `.js`
      });
 
      bsh.regCommand("myCommand", (arg) => {
-       bsh.setVar(arg, "done", false);
+       setVar(arg, "done", false);
      });
    }
    ```
