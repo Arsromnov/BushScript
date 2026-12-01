@@ -1,5 +1,5 @@
 Name:           bushscript
-Version:        0.95
+Version:        1.00
 Release:        1%{?dist}
 Summary:        BushScript - a lightweight scripting language
 
@@ -10,9 +10,9 @@ Source0:        %{name}-%{version}.tar.gz
 BuildArch:      noarch
 
 %description
-BushScript is a small, embeddable scripting language with a simple
-syntax (variables, if/else, while, functions, imports) and an
-extendable standard library written in JavaScript.
+simple programming lang written on QuickJS
+
+
 
 %prep
 %setup -q
@@ -39,10 +39,9 @@ install -m 0644 docs/modules/*.md %{buildroot}%{_docdir}/%{name}/modules/ 2>/dev
 %license LICENSE
 
 %changelog
-### 0.95 
-thx to @oversouth for his contribution to the development
-> - core optimization
-> - functions can now return values ​​and be used as methods
+### 1.00 
+> - added arrays support
+> - added isNan, String and Number
 > - minor changes
 > - documentation rewrite
 > - add build script for linux

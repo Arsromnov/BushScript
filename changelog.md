@@ -1,5 +1,21 @@
 # Changelog
 
+
+### 1.00 
+
+> - added arrays support
+
+> - added isNan
+
+> - minor changes
+
+> - changed syntax
+
+> - added break/continue syntax
+
+01.12.2026
+
+
 ### 0.95 
 
 thx to @oversouth for his contribution to the development
@@ -13,6 +29,8 @@ thx to @oversouth for his contribution to the development
 > - documentation rewrite
 
 > - add build script for linux
+
+27.11.2026
 
 ### 0.90
 

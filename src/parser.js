@@ -132,7 +132,7 @@ export function buildBlocks() {
     } else if (tokens[0] === "if") {
       stack.push({ kind: "if", ifIndex: i, elseIndex: null })
     } else if (tokens[0] === "while") {
-      stack.push({ kind: "while", ifIndex: i, elseIndex: null })
+      stack.push({ kind: "while", ifIndex: i, elseIndex: null, jumps: [] })
     } else if (tokens[0] === "else") {
       const current = stack[stack.length - 1]
 
@@ -160,6 +160,10 @@ export function buildBlocks() {
 
       if (current.kind === "while") {
         blocks[i] = { whileIndex: current.ifIndex }
+
+        for (const j of current.jumps) {
+          blocks[j] = { whileIndex: current.ifIndex, endIndex: i };
+        }
       }
 
       blocks[current.ifIndex] = {
@@ -172,6 +176,20 @@ export function buildBlocks() {
           endIndex: i
         };
       }
+    } else if (tokens[0] === "break" || tokens[0] === "continue") {
+      let loop = null
+
+      for (let j = stack.length - 1; j >= 0; j--) {
+        if (stack[j].kind === "fn") break;
+        if (stack[j].kind === "while") { loop = stack[j]; break; }
+      }
+
+      if (!loop) {
+        std.printf("%s outside of loop on %s\n", tokens[0], i + 1);
+        std.exit(1);
+      }
+
+      loop.jumps.push(i)
     }
   }
 

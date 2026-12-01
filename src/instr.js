@@ -239,6 +239,33 @@ export function run() {
                 returnFromFn(retVal);
                 jumped = true;
                 break;
+            case 'exit':
+                const code = getStrType(tokens[1])
+                std.exit(code)
+                break;
+            case 'continue': {
+                const blk = blocks[index];
+
+                if (!blk) {
+                    std.printf("[BSH] continue outside of loop on %s\n", index + 1);
+                    std.exit(1);
+                }
+                index = blk.whileIndex;
+                jumped = true;
+                break;
+            }
+            case 'break': {
+                const blk = blocks[index];
+
+                if (!blk) {
+                    std.printf("[BSH] continue outside of loop on %s\n", index + 1);
+                    std.exit(1);
+                }
+                index = blk.endIndex + 1;
+                jumped = true;
+                break;
+            }
+
             case 'import':
                 break;
             default: {
