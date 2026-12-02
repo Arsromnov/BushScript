@@ -13,7 +13,9 @@
 
 > - added break/continue syntax
 
-01.12.2026
+> - bugfix
+
+02.12.2026
 
 
 ### 0.95 

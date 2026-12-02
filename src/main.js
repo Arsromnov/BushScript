@@ -38,4 +38,8 @@ state.mainLength = lines.length;
 
 await loadImports(filename);
 buildBlocks();
-run();
+try {
+  run();
+} catch (e) {
+  std.printf("[BSH] runtime error -> %s\n", e)
+}

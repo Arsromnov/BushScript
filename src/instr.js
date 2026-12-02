@@ -71,7 +71,7 @@ function evalCondition(tokens, index) {
 }
 
 export function run() {
-    while (index < lines.length) {
+    while (index < lines.length && !(index >= state.mainLength && functionStack.length === 0)) {
         const tokens = parsedLines[index];
         if (!tokens || tokens.length === 0) {
             index++;
@@ -258,7 +258,7 @@ export function run() {
                 const blk = blocks[index];
 
                 if (!blk) {
-                    std.printf("[BSH] continue outside of loop on %s\n", index + 1);
+                    std.printf("[BSH] break outside of loop on %s\n", index + 1);
                     std.exit(1);
                 }
                 index = blk.endIndex + 1;

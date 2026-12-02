@@ -185,7 +185,7 @@ export function buildBlocks() {
       }
 
       if (!loop) {
-        std.printf("%s outside of loop on %s\n", tokens[0], i + 1);
+        std.printf("[BSH] %s outside of loop on %s\n", tokens[0], i + 1);
         std.exit(1);
       }
 

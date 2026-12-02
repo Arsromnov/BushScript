@@ -78,6 +78,12 @@ export function getStrType(token) {
   if (token !== "" && !isNaN(token)) return Number(token);
   //if in ""
   if (token.length >= 2 && token.startsWith('"') && token.endsWith('"')) return token.slice(1, -1);
+  //true/false
+  if (token === "true") return true;
+  if (token === "false") return false;
+  //null
+  if (token === "null") return null;
+
   //else (as string)
   return token;
 }

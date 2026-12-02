@@ -20,7 +20,7 @@ export default function (bsh) {
                 return intFirst - intSecond
             case "/":
                 if (intSecond === 0) {
-                    std.printf("[BSH] cant`t divide by zero ");
+                    std.printf("[BSH] can`t divide by zero ");
                     std.exit(1);
                 }
 
@@ -28,7 +28,7 @@ export default function (bsh) {
             case "*":
                 return intFirst * intSecond
             default:
-                std.printf("[BSH] cant`t found operator %s");
+                std.printf("[BSH] can`t found operator %s", operationType);
                 std.exit(1)
                 return 
         }

@@ -3,9 +3,9 @@ import * as os from "qjs:os";
 
 export default function (bsh) {
     bsh.regMethod("bfs.readFile", (filename) => {
-        const f = std.open(filename, 'r')
-        if (!f) {
-            std.printf("[BSH] bfs error -> cant open file");
+        const f = std.open(filename, "r")
+        if (f === null) {
+            std.printf("[BSH] bfs error -> cant open file\n");
             std.exit(1);
         }
         const result = f.readAsString()
@@ -13,10 +13,19 @@ export default function (bsh) {
         return result
     })
 
+    bsh.regMethod("bfs.loadFile", (filename) => {
+        const content = std.loadFile(String(filename))
+        if (content === null) {
+            std.printf("[BSH] bfs error -> cant load file\n");
+            std.exit(1);
+        }
+        return content
+    })
+
     bsh.regMethod("bfs.getline", (filename, num) => {
         const content = std.loadFile(String(filename))
-        if (!content) {
-            std.printf("[BSH] bfs error -> cant open file");
+        if (content === null) {
+            std.printf("[BSH] bfs error -> cant open file\n");
             std.exit(1);
         }
 
@@ -25,10 +34,10 @@ export default function (bsh) {
         return lines[num - 1] ?? null;
     })
 
-    bsh.regMethod("bfs.getLines", (filename) => {
+    bsh.regMethod("bfs.getNumOfLines", (filename) => {
         const content = std.loadFile(String(filename))
-        if (!content) {
-            std.printf("[BSH] bfs error -> cant open file");
+        if (content === null) {
+            std.printf("[BSH] bfs error -> cant open file\n");
             std.exit(1);
         }
 
@@ -45,7 +54,7 @@ export default function (bsh) {
     bsh.regCommand("bfs.append", (filename, content) => {
         const f = std.open(filename, "a");
         if (!f) {
-            std.printf("[BSH] bfs error -> cant open file");
+            std.printf("[BSH] bfs error -> cant open file\n");
             std.exit(1);
         }
         f.puts(content);
@@ -54,7 +63,7 @@ export default function (bsh) {
     bsh.regCommand("bfs.write", (filename, content) => {
         const f = std.open(filename, "w");
         if (!f) {
-            std.printf("[BSH] bfs error -> cant open file");
+            std.printf("[BSH] bfs error -> cant open file\n");
             std.exit(1);
         }
         f.puts(content);

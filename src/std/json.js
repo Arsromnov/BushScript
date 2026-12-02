@@ -27,13 +27,12 @@ export default function (bsh) {
     bsh.regCommand("json.SetParam", (file, param, value) => {
         const fileContent = std.loadFile(file)
         const paramStr = String(param)
-        const valueStr = String(value)
 
         if (fileContent !== null) {
             try {
                 const config = JSON.parse(fileContent)
 
-                config[paramStr] = valueStr;
+                config[paramStr] = value;
 
                 const newConfig = JSON.stringify(config, null, 2);
 
