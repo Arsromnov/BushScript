@@ -15,7 +15,7 @@ function callFn(name, argTokens, retVar = null, retIsLocal = false) {
     const argVals = argTokens.map(getStrType);
 
     if (argVals.length !== func.params.length) {
-        std.printf("[BSH] incorrect number of arguments for function '%s' on %s\n", name, index);
+        std.printf("[BSH] incorrect number of arguments for function '%s' on %s\n", name, index + 1);
         std.exit(1);
     }
 
@@ -112,7 +112,7 @@ export function run() {
                     if (args[num] !== undefined && !isNaN(num)) {
                         setVar(locVarName, args[num], isLocal);
                     } else {
-                        std.printf("[BSH] invalid argument to method on %s\n", index);
+                        std.printf("[BSH] invalid argument to method on %s\n", index + 1);
                         std.exit(1);
                     }
                 } else if (locVarAction === "time.currentISO") {

@@ -58,4 +58,6 @@ export default function (bsh) {
     bsh.regCommand("array.rm", (array, index) => {
         array.splice(Number(index), 1)
     })
+    //script arguments as array
+    bsh.regMethod("array.getScriptArgs", () => scriptArgs)
 }

@@ -14,7 +14,7 @@ import "std/str-utils.js"
 | `trim(a)` | Trim whitespace from `a` |
 | `toLower(a)` | Lowercase `a` |
 | `toUpper(a)` | Uppercase `a` |
-| `startWith(a, b)` | Whether `a` starts with `b` |
+| `startsWith(a, b)` | Whether `a` starts with `b` |
 | `endsWith(a, b)` | Whether `a` ends with `b` |
 | `includes(a, b)` | Whether `a` includes `b` |
 | `slice(a, from, to)` | Slice `a` from index `from` to `to` |
