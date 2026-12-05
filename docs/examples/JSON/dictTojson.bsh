@@ -1,0 +1,11 @@
+import "std/dict.js"
+import "std/bfs.js"
+
+let x = dict.new
+dict.set x main 1
+let y = dict.get x main
+log y
+let a = dict.jsonfy x
+log a
+bfs.write "data.json" a
+
