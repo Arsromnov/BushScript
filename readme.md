@@ -6,6 +6,8 @@
 
 simple programming lang written on QuickJS
 
+----
+
 | wanna start?    |      | 
 |------|------|
 | `docs welcome-page` | [here](docs/index.md) | 
@@ -15,6 +17,8 @@ simple programming lang written on QuickJS
 | `examples` | [here](docs/examples/) |
 | `packaging` | [here](docs/packaging.md) |
 | `contributing` | [here](docs/contributing.md) |
+
+____
 
 | bsh.exe functions   |      | 
 |------|------|
