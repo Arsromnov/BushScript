@@ -1,23 +1,22 @@
 # BushScript repository
 ![BushScript](src/bsh_logo.ico) 
 
+>[!TIP]
+>Special thanks to the [TML](https://t.me/TSD_TML_OFFICIAL) for spreading >the word and supporting this project.
 
-Special thanks to the [TML](https://t.me/TSD_TML_OFFICIAL) for spreading the word and supporting this project.
+simple programming lang written on QuickJS
 
+| wanna start?    |      | 
+|------|------|
+| `docs welcome-page` | [here](docs/index.md) | 
+| `syntax guide` | [here](docs/basics.md) |
+| `libraries guide` | [here](docs/library.md) |
+| `std-modules guides` | [here](docs/modules/)
+| `examples` | [here](docs/examples/) |
+| `packaging` | [here](docs/packaging.md) |
+| `contributing` | [here](docs/contributing.md) |
 
-## wanna start?
-
-docs welcome-page [here](docs/index.md)
-
-see syntax [here](docs/basics.md)
-
-see guide for library`s [here](docs/library.md)
-
-examples [here](docs/examples/)
-
-
-## how to use bsh.exe?
-
-`bsh yourfile.bsh`
-
-and flags `bsh --version`
+| bsh.exe functions   |      | 
+|------|------|
+| `bsh youCodeFile.bsh` | run the file of code | 
+| `bsh --version` | show version of bsh | 
