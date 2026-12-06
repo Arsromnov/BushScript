@@ -20,7 +20,3 @@ simple programming lang written on QuickJS
 
 ____
 
-| bsh.exe functions   |      | 
-|------|------|
-| `bsh youCodeFile.bsh` | run the file of code | 
-| `bsh --version` | show version of bsh | 
