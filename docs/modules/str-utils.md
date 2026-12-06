@@ -19,6 +19,7 @@ import "std/str-utils.js"
 | `includes(a, b)` | Whether `a` includes `b` |
 | `slice(a, from, to)` | Slice `a` from index `from` to `to` |
 | `repeat(a, n)` | Repeat `a` `n` times |
+| `split(value, sep)` | Splits `value` by `sep` into an array |
 
 ## Examples
 
@@ -28,4 +29,12 @@ let x = trim "  hello  "
 let y = toUpper "hello"
 log x   # hello
 log y   # HELLO
+```
+
+`split` returns an array — import the array module to work with the result:
+
+```text
+import "std/array.js"
+let parts = split "a,b,c" ","
+log array.get parts 1   # b
 ```

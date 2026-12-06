@@ -11,6 +11,9 @@ import "std/bfs.js"
 | Method | Description |
 |--------|-------------|
 | `bfs.readFile(filename)` | Read a file's contents as a string |
+| `bfs.loadFile(filename)` | Load a file's contents |
+| `bfs.getline(filename, num)` | Return line `num` of a file (1-based), or null |
+| `bfs.getNumOfLines(filename)` | Number of lines in a file |
 | `bfs.cwd` | Current working directory |
 | `bfs.realpath(path)` | Resolved absolute path |
 
@@ -30,6 +33,9 @@ import "std/bfs.js"
 import "std/bfs.js"
 let content = bfs.readFile "hello.txt"
 log content
+
+log bfs.getline "hello.txt" 1   # first line of the file
+log bfs.getNumOfLines "hello.txt"
 
 bfs.write "out.txt" "hello world"
 bfs.mkdir "newdir"

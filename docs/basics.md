@@ -67,6 +67,32 @@ while x < 10
 end
 ```
 
+### `break` / `continue`
+
+Inside a `while` loop:
+
+```text
+while true
+  let x = x + 1
+  if x > 5
+    break      # exit the loop
+  end
+end
+```
+
+```text
+while x < 10
+  let x = x + 1
+  if x == 3
+    continue   # jump back to the while condition
+  end
+  log x
+end
+```
+
+`break` and `continue` work only inside a loop of the same function —
+they do not cross `fn` boundaries.
+
 ### `exit`
 
 Exit with a code:
@@ -146,6 +172,37 @@ let r = add 2 3
 log r
 ```
 
+## Arrays
+
+Create an array with the `[...]` literal (requires the array module):
+
+```text
+import "std/array.js"
+
+let a = [1, 2, 3]
+let b = [x, "hello", y]
+
+let first = array.get a 0
+array.push a 4
+log array.join a ", "   # 1, 2, 3, 4
+```
+
+See the full reference: [Array](./modules/array.md).
+
+## Dicts
+
+Create a dict (key-value storage, requires the dict module):
+
+```text
+import "std/dict.js"
+
+let d = dict.new
+dict.set d "name" "bsh"
+log dict.get d "name"   # bsh
+```
+
+See the full reference: [Dict](./modules/dict.md).
+
 ## Imports
 
 Import functions from another `.bsh` file:
@@ -160,6 +217,17 @@ Import a JavaScript std module:
 import "std/math.js"
 ```
 
+Rules:
+
+- Paths of your own files are resolved relative to the importing file,
+  not to the working directory.
+- A `std/` prefix loads a builtin stdlib module shipped with the interpreter.
+- Each file is imported only once — repeated imports are ignored.
+- Imported files can have their own imports (recursion is supported).
+- Imported code is appended after your program, so put imported code
+  inside functions — top-level statements of an imported file do not run.
+- The import line must be a single line: `import "path"`.
+
 ## Modules
 
 See the module reference:
@@ -168,3 +236,5 @@ See the module reference:
 - [Str-utils](./modules/str-utils.md)
 - [JSON](./modules/json.md)
 - [BFS (filesystem)](./modules/bfs.md)
+- [Array](./modules/array.md)
+- [Dict](./modules/dict.md)

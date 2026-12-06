@@ -34,6 +34,10 @@ nav:
         url: /BushScript/docs/modules/json.html
       - title: BFS (filesystem)
         url: /BushScript/docs/modules/bfs.html
+      - title: Array
+        url: /BushScript/docs/modules/array.html
+      - title: Dict
+        url: /BushScript/docs/modules/dict.html
   - title: Library
     items:
       - title: Creating libraries

@@ -5,11 +5,13 @@
 
 > - added arrays support
 
+> - added dicts support
+
 > - added isNan
 
 > - minor changes
 
-> - changed syntax
+> - changed syntax 
 
 > - added break/continue syntax
 
