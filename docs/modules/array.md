@@ -9,11 +9,11 @@ import "std/array.js"
 ## Array literal
 
 ```text
-let a = [1, 2, 3]
-let b = [x, "hello", y]
+let a = [ 1, 2, 3 ]
+let b = [ x, "hello", y ]
 ```
 
-Values inside `[...]` can be numbers, quoted strings, and variables.
+Values inside `[ ... ]` can be numbers, quoted strings, and variables.
 
 ## Methods
 
@@ -32,9 +32,9 @@ Values inside `[...]` can be numbers, quoted strings, and variables.
 
 | Command | Description |
 |---------|-------------|
-| `array.set(array, index, value)` | Sets the element at `index` |
-| `array.push(array, value...)` | Appends one or more values to the end |
-| `array.rm(array, index)` | Removes the element at `index` |
+| `array.set (array, index, value)` | Sets the element at `index` |
+| `array.push (array, value...)` | Appends one or more values to the end |
+| `array.rm (array, index)` | Removes the element at `index` |
 
 ## Examples
 

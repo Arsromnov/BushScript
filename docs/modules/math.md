@@ -11,7 +11,7 @@ import "std/math.js"
 | Method | Description |
 |--------|-------------|
 | `math.random` | Returns a random float between 0 and 1 |
-| `math.randomInt(min, max)` | Returns a random integer between `min` and `max` (inclusive) |
+| `math.randomInt (min, max)` | Returns a random integer between `min` and `max` (inclusive) |
 | `math.calc(a, op, b)` | Performs `a op b` where `op` is `+`, `-`, `*`, or `/` |
 
 ## Examples

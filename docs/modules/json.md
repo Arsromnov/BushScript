@@ -10,8 +10,8 @@ import "std/json.js"
 
 | Name | Type | Description |
 |------|------|-------------|
-| `json.GetParam(file, param)` | Method | Reads a param from a JSON file |
-| `json.SetParam(file, param, value)` | Command | Writes a param to a JSON file |
+| `json.GetParam (file, param)` | Method | Reads a param from a JSON file |
+| `json.SetParam (file, param, value)` | Command | Writes a param to a JSON file |
 
 ## Examples
 

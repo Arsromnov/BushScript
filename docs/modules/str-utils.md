@@ -10,16 +10,16 @@ import "std/str-utils.js"
 
 | Method | Description |
 |--------|-------------|
-| `lenOf(a)` | Length of `a` as a string |
-| `trim(a)` | Trim whitespace from `a` |
-| `toLower(a)` | Lowercase `a` |
-| `toUpper(a)` | Uppercase `a` |
-| `startsWith(a, b)` | Whether `a` starts with `b` |
-| `endsWith(a, b)` | Whether `a` ends with `b` |
-| `includes(a, b)` | Whether `a` includes `b` |
-| `slice(a, from, to)` | Slice `a` from index `from` to `to` |
-| `repeat(a, n)` | Repeat `a` `n` times |
-| `split(value, sep)` | Splits `value` by `sep` into an array |
+| `lenOf (a)` | Length of `a` as a string |
+| `trim (a)` | Trim whitespace from `a` |
+| `toLower (a)` | Lowercase `a` |
+| `toUpper (a)` | Uppercase `a` |
+| `startsWith (a, b)` | Whether `a` starts with `b` |
+| `endsWith (a, b)` | Whether `a` ends with `b` |
+| `includes (a, b)` | Whether `a` includes `b` |
+| `slice (a, from, to)` | Slice `a` from index `from` to `to` |
+| `repeat (a, n)` | Repeat `a` `n` times |
+| `split (value, sep)` | Splits `value` by `sep` into an array |
 
 ## Examples
 

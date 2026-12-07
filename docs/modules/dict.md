@@ -11,17 +11,17 @@ import "std/dict.js"
 | Method | Description |
 |--------|-------------|
 | `dict.new` | Creates a new empty dict |
-| `dict.get(dict, param)` | Value of `param` |
-| `dict.has(dict, param)` | Whether `param` exists |
-| `dict.size(dict)` | Number of entries |
-| `dict.jsonfy(dict)` | Dict as a JSON string |
+| `dict.get (dict, param)` | Value of `param` |
+| `dict.has (dict, param)` | Whether `param` exists |
+| `dict.size (dict)` | Number of entries |
+| `dict.jsonfy (dict)` | Dict as a JSON string |
 
 ## Commands
 
 | Command | Description |
 |---------|-------------|
-| `dict.set(dict, param, value)` | Sets `param` to `value` |
-| `dict.delete(dict, param)` | Deletes `param` |
+| `dict.set (dict, param, value)` | Sets `param` to `value` |
+| `dict.delete (dict, param)` | Deletes `param` |
 
 ## Examples
 

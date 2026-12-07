@@ -50,4 +50,4 @@ Available to JavaScript libraries:
 | `getStrType(token)` | Resolve a token to its value (variable, number, or string) |
 | `bsh.args` | The script's command-line arguments |
 
-See the std modules (`src/std/`) for working examples.
+See the [std modules](../src/std/) for working examples.

@@ -72,7 +72,7 @@ end
 Inside a `while` loop:
 
 ```text
-while true
+while true --FUTURE SYNTAX
   let x = x + 1
   if x > 5
     break      # exit the loop
@@ -127,21 +127,19 @@ Convert to number:
 
 ```text
 let x = Number x
---works only in 1.00 builds!
---in 0.95 use toNumber x (function)
 ```
 Convert to string:
 
 ```text
 let x = String x
---works only in 1.00 builds!
+
 ```
 
 isNan method:
 
 ```text
 let x = isNan x    # return true/false
---works only in 1.00 builds!
+
 ```
 
 ## Functions
@@ -179,13 +177,11 @@ Create an array with the `[...]` literal (requires the array module):
 ```text
 import "std/array.js"
 
-let a = [1, 2, 3]
-let b = [x, "hello", y]
+let a = [ 1, 2, 3 ]
+let b = [ x, "hello", y ]
 
 let first = array.get a 0
 array.push a 4
-log array.join a ", "   # 1, 2, 3, 4
-```
 
 See the full reference: [Array](./modules/array.md).
 
