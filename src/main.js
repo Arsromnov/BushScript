@@ -4,7 +4,7 @@ import { loadImports, buildBlocks } from "./parser.js";
 import { run } from "./instr.js";
 
 /* 
-            BushScript 1.00, released 6.12.26
+            BushScript 1.10, released 6.12.26
                        by arsromnov
                      USES MIT LICENSE!
 */

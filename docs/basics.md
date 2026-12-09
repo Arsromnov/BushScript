@@ -182,6 +182,7 @@ let b = [ x, "hello", y ]
 
 let first = array.get a 0
 array.push a 4
+```
 
 See the full reference: [Array](./modules/array.md).
 

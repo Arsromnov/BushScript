@@ -1,5 +1,5 @@
 Name:           bushscript
-Version:        1.00
+Version:        1.10
 Release:        1%{?dist}
 Summary:        BushScript - a lightweight scripting language
 
