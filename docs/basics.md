@@ -72,7 +72,7 @@ end
 Inside a `while` loop:
 
 ```text
-while true --FUTURE SYNTAX
+while true --1.10 syntax!
   let x = x + 1
   if x > 5
     break      # exit the loop

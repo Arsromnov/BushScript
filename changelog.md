@@ -1,5 +1,9 @@
 # Changelog
 
+### 1.10
+
+> - updated conditions
+
 
 ### 1.00 
 

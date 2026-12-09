@@ -57,17 +57,23 @@ function evalCondition(tokens, index) {
     const op = tokens[2]
     const rightVal = getStrType(tokens[3])
 
-    switch (op) {
-        case '==': return leftVal == rightVal;
-        case '!=': return leftVal != rightVal;
-        case '<=': return leftVal <= rightVal;
-        case '>=': return leftVal >= rightVal;
-        case '<': return leftVal < rightVal;
-        case '>': return leftVal > rightVal;
-        default:
-            std.printf("[BSH] invalid operator on %s\n", index);
-            std.exit(1);
+    if (op === undefined && rightVal === undefined && leftVal === true) {
+        return true
+    } else {
+        switch (op) {
+            case '==': return leftVal == rightVal;
+            case '!=': return leftVal != rightVal;
+            case '<=': return leftVal <= rightVal;
+            case '>=': return leftVal >= rightVal;
+            case '<': return leftVal < rightVal;
+            case '>': return leftVal > rightVal;
+            default:
+                std.printf("[BSH] invalid operator on %s\n", index);
+                std.exit(1);
+        }
     }
+
+
 }
 
 export function run() {

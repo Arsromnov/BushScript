@@ -1,0 +1,8 @@
+import "std/math.js"
+
+while true
+    let x = math.randomInt 10000 12000
+    log x
+    
+end
+
