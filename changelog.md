@@ -1,9 +1,12 @@
 # Changelog
 
-### 1.10
+### 1.00
 
 > - updated conditions
 
+> - now, if you try to print an undefined variable, you will see an error.
+
+> - changed arrays syntax
 
 ### 1.00 
 

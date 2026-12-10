@@ -2,6 +2,9 @@ import * as std from 'qjs:std'
 
 export default function (bsh) {
     bsh.regMethod("[", (...items) => {
+        if (typeof items[0] === "string" && items[0].startsWith("[")) {
+            items[0] = items[0].slice(1);
+        }
         const last = items.pop()
         if (last !== "]") {
             if (typeof last === "string" && last.endsWith("]")) {

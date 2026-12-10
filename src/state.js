@@ -54,6 +54,7 @@ export function scopeFind(name) {
 }
 
 export function setVar(name, value, isLocal) {
+  if (value == undefined) value = null;
   if (isLocal) {
     if (scopes.length <= state.scopeBase) {
       std.printf("[BSH] no local scope to set variable %s\n", name);
@@ -84,7 +85,7 @@ export function getStrType(token) {
   //null
   if (token === "null") return null;
 
-  //else (as string)
-  return token;
+  //error
+  std.printf("[BSH] cant found variable %s", v)
 }
 

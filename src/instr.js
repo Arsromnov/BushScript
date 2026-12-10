@@ -143,6 +143,9 @@ export function run() {
                 } else if (functions[locVarAction]) {
                     callFn(locVarAction, tokens.slice(4), locVarName, isLocal);
                     jumped = true;
+                } else if (locVarAction.startsWith("[")) {
+                    setVar(locVarName, methods["["](...tokens.slice(3).map(getStrType)), isLocal);
+                    
                 } else {
                     setVar(locVarName, getStrType(locVarAction), isLocal);
                 }
@@ -278,6 +281,10 @@ export function run() {
                 if (instr.endsWith("--") || instr.endsWith("++")) {
                     const name = instr.slice(0, -2);
                     const cur = lookup(name)
+                    if (typeof cur !== "number") {
+                        std.printf("[BSH] %s is not a number on %s\n", name, index + 1);
+                        std.exit(1);
+                    }
                     setVar(name, instr.endsWith("++") ? cur + 1 : cur - 1, false);
                     break;
                 }
