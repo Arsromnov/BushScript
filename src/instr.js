@@ -7,6 +7,7 @@ import {
 import { parsedLines } from "./parser.js";
 
 
+
 let index = 0;
 const functionStack = [];
 
@@ -147,7 +148,7 @@ export function run() {
                     setVar(locVarName, methods["["](...tokens.slice(3).map(getStrType)), isLocal);
                     
                 } else {
-                    setVar(locVarName, getStrType(locVarAction), isLocal);
+                    setVar(locVarName, blocks[index].expr() , isLocal);
                 }
                 break;
             //goto command
@@ -187,7 +188,7 @@ export function run() {
                     std.exit(1);
                 }
 
-                if (!evalCondition(tokens, index)) {
+                if (!block.cond()) {
                     index = block.elseIndex !== null
                         ? block.elseIndex + 1
                         : block.endIndex + 1;
@@ -215,7 +216,7 @@ export function run() {
                     std.exit(1);
                 }
 
-                if (!evalCondition(tokens, index)) {
+                if (!block.cond()) {
                     index = block.endIndex + 1
                     jumped = true
                 }

@@ -86,6 +86,7 @@ export function getStrType(token) {
   if (token === "null") return null;
 
   //error
-  std.printf("[BSH] cant found variable %s", v)
+  std.printf("[BSH] cant found variable %s", token)
+  std.exit(1);
 }
 

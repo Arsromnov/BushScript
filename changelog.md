@@ -1,12 +1,14 @@
 # Changelog
 
-### 1.00
+### 1.10
 
-> - updated conditions
+> - updated conditions (and variables now can use it)
 
 > - now, if you try to print an undefined variable, you will see an error.
 
 > - changed arrays syntax
+
+12.12.2026
 
 ### 1.00 
 

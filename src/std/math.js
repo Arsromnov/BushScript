@@ -12,25 +12,4 @@ export default function (bsh) {
 
         return result
     })
-    bsh.regMethod("math.calc", (intFirst, operationType, intSecond) => {
-        switch (operationType) {
-            case "+":
-                return intFirst + intSecond
-            case "-":
-                return intFirst - intSecond
-            case "/":
-                if (intSecond === 0) {
-                    std.printf("[BSH] can`t divide by zero ");
-                    std.exit(1);
-                }
-
-                return intFirst / intSecond
-            case "*":
-                return intFirst * intSecond
-            default:
-                std.printf("[BSH] can`t found operator %s", operationType);
-                std.exit(1)
-                return 
-        }
-    })
 }

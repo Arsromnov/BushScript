@@ -1,6 +1,7 @@
 import * as std from 'qjs:std';
 import * as os from 'qjs:os';
-import { lines, state, functions, blocks, bsh } from "./state.js";
+import { lines, state, functions, blocks, bsh, methods } from "./state.js";
+import { compile } from "./expr.js";
 
 const isAbs = (p) => /^([A-Za-z]:)?[\\/]/.test(p);
 const absPath = (p) =>
@@ -102,6 +103,11 @@ export async function loadImports(filename) {
   await addImports(lines.slice(0, state.mainLength), filename);
 }
 
+const SPECIAL = new Set([
+  "readLine", "getScriptArg", "time.currentISO", "time.currentUNIX",
+  "isNan", "String", "Number",
+]);
+
 export function buildBlocks() {
   const stack = [];
 
@@ -129,10 +135,17 @@ export function buildBlocks() {
         std.exit(1);
       }
       stack.push({ kind: "fn", fnHeader, ifIndex: i, elseIndex: null })
-    } else if (tokens[0] === "if") {
-      stack.push({ kind: "if", ifIndex: i, elseIndex: null })
-    } else if (tokens[0] === "while") {
-      stack.push({ kind: "while", ifIndex: i, elseIndex: null, jumps: [] })
+    } else if (tokens[0] === "if" || tokens[0] === "while") {
+      let cond;
+
+      try {
+        cond = compile(line.slice(tokens[0].length))
+      } catch (e) {
+        std.printf("[BSH] %s on %s\n", e.message, i + 1);
+        std.exit(1);
+      }
+
+      stack.push({ kind: tokens[0], ifIndex: i, elseIndex: null, jumps: [], cond })
     } else if (tokens[0] === "else") {
       const current = stack[stack.length - 1]
 
@@ -168,7 +181,8 @@ export function buildBlocks() {
 
       blocks[current.ifIndex] = {
         elseIndex: current.elseIndex,
-        endIndex: i
+        endIndex: i,
+        cond: current.cond
       };
 
       if (current.elseIndex !== null) {
@@ -196,5 +210,20 @@ export function buildBlocks() {
   if (stack.length > 0) {
     std.printf("[BSH] invalid syntax on %s\n", stack[stack.length - 1].ifIndex + 1);
     std.exit(1);
+  }
+
+  for (let i = 0; i < lines.length; i++) {
+    const [instr, , eq, action] = parsedLines[i]
+    if ((instr !== "let" && instr !== "loc") || eq !== "=") continue;
+    if (SPECIAL.has(action) || methods[action] || functions[action] || action?.startsWith("[")) continue;
+
+    const src = lines[i].slice(lines[i].indexOf("=") + 1);
+
+    try {
+      blocks[i] = { expr: compile(src) };
+    } catch (e) {
+      std.printf("[BSH] %s on %s\n", e.message, i + 1);
+      std.exit(1);
+    }
   }
 }
