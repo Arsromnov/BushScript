@@ -16,7 +16,7 @@ if (args.length < 2) {
 }
 //flags
 if (args[1] === "--version") {
-  console.log("BushScript 1.00, released 12.12.26");
+  console.log("BushScript 1.10, released 12.12.26");
   console.log("      developed by arsromnov       ");
   console.log("        USES MIT LICENSE!          ");
   std.exit(0);
